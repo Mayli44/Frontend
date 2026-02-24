@@ -1,0 +1,74 @@
+/* Centra todo en la pantalla */
+.login-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/FondoColegio.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.login-panel {
+  background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro transparente */
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Estilo del logo sobre el título */
+.panel-logo {
+  width: 90px;
+  margin-bottom: 20px;
+}
+
+.login-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 25px;
+  border: none;
+  background-color: #f0ead6;
+  text-align: center;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.btn-entrar {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background-color: #001a4d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.forgot-link {
+  display: block;
+  margin-top: 20px;
+  color: #ffcc00;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
