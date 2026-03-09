@@ -1,0 +1,84 @@
+.sidebar-container {
+  width: 260px;
+  height: 100vh;
+  background-color: #5b040b; /* Azul oscuro institucional */
+  color: rgb(255, 255, 255);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  position: fixed;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.sidebar-logo {
+  width: 45px;
+  height: auto;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.nav-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 20px 0 10px 5px;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-item {
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease; /* EFECTO SUAVE */
+  margin-bottom: 4px;
+}
+
+/* EFECTO HOVER ESTILO GITHUB */
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.15); 
+  color: #93c5fd;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #121212;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-button:hover {
+  background-color: #2d2d2d;
+}

@@ -1,3 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap');
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 /* Centra todo en la pantalla */
 .login-wrapper {
   position: relative;
@@ -7,8 +16,10 @@
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Fondo con la imagen del colegio */
 .background-overlay {
   position: absolute;
   inset: 0;
@@ -16,8 +27,10 @@
   background-size: cover;
   background-position: center;
   z-index: -1;
+  filter: brightness(0.7); /* Oscurece un poco el fondo para que resalte el panel */
 }
 
+/* Panel central de Login */
 .login-panel {
   background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro transparente */
   padding: 40px;
@@ -33,26 +46,40 @@
 .panel-logo {
   width: 90px;
   margin-bottom: 20px;
+  border-radius: 50%; /* Si el logo es circular */
 }
 
 .login-panel h2 {
   font-size: 1.4rem;
   margin-bottom: 30px;
   letter-spacing: 2px;
+  font-weight: bold;
+}
+
+/* Grupos de entrada de texto */
+.input-group {
+  width: 100%;
+  margin-bottom: 15px;
 }
 
 .input-group input {
   width: 100%;
   padding: 12px;
-  margin-bottom: 15px;
   border-radius: 25px;
   border: none;
-  background-color: #f0ead6;
+  background-color: #f0ead6; /* Color crema para los inputs */
   text-align: center;
   font-weight: bold;
   box-sizing: border-box;
+  color: #333;
+  outline: none;
 }
 
+.input-group input::placeholder {
+  color: #888;
+}
+
+/* Botón Entrar con el azul institucional */
 .btn-entrar {
   width: 100%;
   padding: 12px;
@@ -63,12 +90,53 @@
   font-weight: bold;
   cursor: pointer;
   margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
+.btn-entrar:hover {
+  background-color: #003399;
+  transform: scale(1.02);
+}
+
+/* Link de olvidar contraseña */
 .forgot-link {
   display: block;
   margin-top: 20px;
-  color: #ffcc00;
+  color: #ffcc00; /* Color amarillo/dorado */
   text-decoration: none;
   font-size: 0.85rem;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Estilo para la advertencia de 3 segundos */
+.alerta-seguridad-flotante {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ff4d4d;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; top: 0; }
+    15% { opacity: 1; top: 20px; }
+    85% { opacity: 1; top: 20px; }
+    100% { opacity: 0; top: 0; }
+}
+
+/* Estilo para el botón cuando está bloqueado */
+.btn-bloqueado {
+    background-color: #555 !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
 }

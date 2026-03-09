@@ -1,68 +1,170 @@
+/* --- VARIABLES DE LA PALETA (Integradas) --- */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --p-borgoña: #600000;      /* Borgoña profundo */
+  --p-rojo-medio: #b71c1c;   /* Rojo acento */
+  --p-beige-oscuro: #bcaaa4; /* Dorado/Beige oscuro */
+  --p-beige-claro: #352a2a;  /* Fondo suave */
+  --p-gris-oscuro: #6a6a6a;  /* Texto secundario */
+  --p-negro: #1c1c1c;        /* Texto principal */
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
+.dashboard-layout {
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  height: 100vh;
+  /* CAMBIO: Usamos el beige suave de la paleta para el fondo principal */
+  background-color: var(--p-beige-claro);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+  width: 260px;
+  /* CAMBIO: Borgoña profundo de la paleta */
+  background-color: var(--p-borgoña);
+  color: #efefef;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.sidebar-logo {
+  width: 65px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.school-name {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+.menu ul { list-style: none; padding: 0; }
+.menu li {
+  padding: 15px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  margin-bottom: 8px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* Estado activo o al pasar el mouse */
+.menu li.active, .menu li:hover {
+  /* CAMBIO: Usamos el rojo medio para resaltar el menú */
+  background: var(--p-rojo-medio);
+  color: #ffffff;
+}
+
+.logout-btn {
+  margin-top: auto;
+  /* CAMBIO: Rojo más vibrante de la paleta para cerrar sesión */
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover { background-color: var(--p-borgoña); }
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.welcome-header h1 { 
+  /* CAMBIO: Título en borgoña */
+  color: var(--p-borgoña); 
+  margin: 0; 
+}
+
+.live-clock {
+  font-size: 2.2rem;
+  font-weight: bold;
+  /* CAMBIO: Fondo negro y letras en beige dorado */
+  background: var(--p-negro);
+  color: var(--p-beige-oscuro); 
+  padding: 15px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(80, 12, 12, 0.2);
+}
+
+/* --- TARJETAS (WIDGETS) --- */
+.info-card {
+  /* CAMBIO: Fondo beige oscuro para las tarjetas */
+  background: var(--p-beige-oscuro);
+  padding: 30px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  /* CAMBIO: Texto en negro para que se lea bien sobre el beige */
+  color: var(--p-negro);
+}
+
+.info-card:hover { transform: translateY(-8px); }
+
+/* CAMBIO: Iconos de tarjetas en el rojo de la paleta */
+.card-icon { font-size: 3rem; color: var(--p-borgoña); }
+.number { font-size: 2.5rem; font-weight: 800; margin: 0; color: var(--p-negro); }
+
+/* Bordes superiores de tarjetas usando la paleta */
+.blue { border-top: 6px solid var(--p-gris-oscuro); }
+.green { border-top: 6px solid var(--p-borgoña); }
+.gold { border-top: 6px solid var(--p-rojo-medio); }
+
+.phrase-box {
+  margin-top: 40px;
+  /* CAMBIO: Fondo de frase en borgoña con letras blancas */
+  background: var(--p-borgoña);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  border-left: 10px solid var(--p-beige-oscuro);
+}
+
+/* --- DETALLES Y GRÁFICA --- */
+.chart-container, .notifications-panel {
+  /* CAMBIO: Fondo blanco para que la gráfica resalte más */
+  background: #621515;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(205, 40, 40, 0.05);
+  color: var(--p-negro);
+  border: 1px solid var(--p-beige-oscuro);
+}
+
+.bar {
+  width: 100%;
+  /* CAMBIO: Degradado de borgoña a rojo medio */
+  background: linear-gradient(to top, var(--p-borgoña), var(--p-rojo-medio));
+  border-radius: 6px 6px 0 0;
+}
+
+.bar-day { margin-top: 10px; font-weight: bold; color: var(--p-gris-oscuro); font-size: 0.9rem; }
+
+/* AVISOS */
+.notice-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: var(--p-beige-claro); /* Fondo sutil para avisos */
+  color: var(--p-negro);
 }
